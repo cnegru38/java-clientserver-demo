@@ -1,9 +1,13 @@
 package org.example.server;
 
+import org.example.client.Message;
+
 import java.io.EOFException;
 import java.io.IOException;
 import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
+import java.net.SocketException;
 
 public class ClientHandler extends Thread {
     final Socket socket;
@@ -15,23 +19,23 @@ public class ClientHandler extends Thread {
     @Override
     public void run() {
 
-        String message;
+        Message message = Message.setDefaultMessage();
 
         try {
-
-            //read from socket to ObjectInputStream object
+            ObjectOutputStream oos = new ObjectOutputStream(socket.getOutputStream());
+            oos.flush();
             ObjectInputStream ois = new ObjectInputStream(socket.getInputStream());
 
             while (true) {
-                message = (String) ois.readObject();
-                System.out.println("Message Received: " + message);
+                message = (Message) ois.readObject();
+                System.out.println("Message Received: " + message.getPayload());
 
-                if (message.equalsIgnoreCase("exit")) {
+                if (message.getPayload().equalsIgnoreCase("exit")) {
                     System.out.println("Connection closed: socket: " + socket);
                     break;
                 }
             }
-        } catch (EOFException e) {
+        } catch (EOFException | SocketException e) {
             System.out.println("Client disconnected");
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();

@@ -6,9 +6,17 @@ import java.net.Socket;
 
 public class Server {
 
+    private final ServerSocket serverSocket;
+    private final ServerProperties props;
+
+    public Server(ServerProperties props) throws IOException {
+        this.props = props;
+        this.serverSocket = new ServerSocket(props.port());
+    }
+
     public static void main(String[] args) throws IOException {
 
-        ServerSocket server = new ServerSocket(8080);
+        Server server = new Server(ServerProperties.defaults());
 
         //keep listening indefinitely until program is terminated
         while (true) {
@@ -18,7 +26,7 @@ public class Server {
             Socket socket;
 
             try {
-                socket = server.accept();
+                socket = server.serverSocket.accept();
                 System.out.println("New socket connected: " + socket);
 
             Thread t = new ClientHandler(socket);

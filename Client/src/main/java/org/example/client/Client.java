@@ -1,6 +1,7 @@
 package org.example.client;
 
 import java.io.IOException;
+import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.InetAddress;
 import java.net.Socket;
@@ -13,17 +14,23 @@ public class Client {
         InetAddress host = InetAddress.getLocalHost();
         Scanner scanner = new Scanner(System.in);
 
-        try (Socket socket = new Socket(host.getHostName(), 8080);
-             ObjectOutputStream oos = new ObjectOutputStream(socket.getOutputStream())) {
-            while (true) {
+        try (Socket socket = new Socket(host.getHostName(), 8080)) {
+
+            ObjectOutputStream oos = new ObjectOutputStream(socket.getOutputStream());
+            oos.flush();
+            ObjectInputStream ois = new ObjectInputStream(socket.getInputStream());
+            Message message = Message.setDefaultMessage();
+
+            do {
                 System.out.print("Enter a message (or 'exit'): ");
-                String message = scanner.nextLine();
+                message.setPayload(scanner.nextLine());
 
-                oos.writeObject(message);
+                oos.writeUnshared(message);
                 oos.flush();
+            } while(!"exit".equalsIgnoreCase(message.getPayload()));
 
-                if (message.equalsIgnoreCase("exit")) break;
-            }
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 }
