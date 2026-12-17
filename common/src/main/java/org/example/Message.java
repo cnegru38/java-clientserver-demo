@@ -1,8 +1,8 @@
-package org.example.client;
+package org.example;
 
 import java.io.Serializable;
 
-import static org.example.client.MessageType.BROADCAST;
+import static org.example.MessageType.BROADCAST;
 
 public class Message implements Serializable {
 

@@ -1,10 +1,13 @@
 package org.example.client;
 
+import org.example.Message;
+
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
 import java.net.InetAddress;
 import java.net.Socket;
+import java.time.Instant;
 import java.util.Scanner;
 
 public class Client {
@@ -24,6 +27,7 @@ public class Client {
             do {
                 System.out.print("Enter a message (or 'exit'): ");
                 message.setPayload(scanner.nextLine());
+                message.setTimestamp(Instant.now().toString());
 
                 oos.writeUnshared(message);
                 oos.flush();

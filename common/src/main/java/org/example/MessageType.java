@@ -1,3 +1,3 @@
-package org.example.client;
+package org.example;
 
 public enum MessageType { UNICAST, BROADCAST }

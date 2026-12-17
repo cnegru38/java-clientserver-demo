@@ -1,6 +1,6 @@
 package org.example.server;
 
-import org.example.client.Message;
+import org.example.Message;
 
 import java.io.EOFException;
 import java.io.IOException;
@@ -19,7 +19,7 @@ public class ClientHandler extends Thread {
     @Override
     public void run() {
 
-        Message message = Message.setDefaultMessage();
+        Message message;
 
         try {
             ObjectOutputStream oos = new ObjectOutputStream(socket.getOutputStream());
