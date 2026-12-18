@@ -22,12 +22,20 @@ public class Message implements Serializable {
         this.payload = payload;
     }
 
+    public int getSenderId() {
+        return senderId;
+    }
+
     public int getReceiverId() {
         return receiverId;
     }
 
     public String getPayload() {
         return payload;
+    }
+
+    public void setType(MessageType type) {
+        this.type = type;
     }
 
     public void setMessageId(int messageId) {

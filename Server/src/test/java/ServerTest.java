@@ -6,12 +6,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 public class ServerTest {
 
     @Test
-    void twoConnectionsCanExistOnServerSimultaneously() {
+    void placeholderTest() {
         assertTrue(true);
     }
 
-    @Test
-    void serverReceivesMessageFromClient() {
-        assertTrue(true);
-    }
 }
