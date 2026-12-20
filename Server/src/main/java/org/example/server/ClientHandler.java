@@ -68,7 +68,7 @@ public class ClientHandler extends Thread {
         } catch (IOException | ClassNotFoundException e) {
             e.printStackTrace();
         } finally {
-            if (clientId != 0) Server.removeClientId(clientId);
+            if (clientId != 0) Server.removeClient(clientId);
         }
 
         // closing resources

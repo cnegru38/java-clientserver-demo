@@ -36,7 +36,7 @@ public class Server {
         return id;
     }
 
-    static void removeClientId(int id) {
+    static void removeClient(int id) {
         clients.remove(id);
     }
 
