@@ -61,6 +61,7 @@ public class ClientHandler extends Thread {
                     break;
                 }
 
+                Message.logToJson(message);
                 Server.route(message);
             }
         } catch (EOFException | SocketException e) {
